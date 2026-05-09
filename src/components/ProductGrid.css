@@ -180,33 +180,45 @@
 
 @media (max-width: 768px) {
   .product-grid {
-    grid-template-columns: 1fr;
-    gap: 1rem;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.75rem;
     padding: 0 1rem;
+    justify-items: stretch;
   }
   
   .product-grid-card {
-    max-width: 320px;
-    margin: 0 auto;
-    border-radius: 8px;
+    max-width: 100%;
+    margin: 0;
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
   }
   
   .product-grid-img-wrapper {
-    height: 180px;
-    border-radius: 8px 8px 0 0;
+    height: 160px;
+    border-radius: 12px 12px 0 0;
   }
   
   .product-grid-info {
     padding: 1rem;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
   }
   
   .product-grid-title {
-    font-size: 0.95rem;
-    margin-bottom: 0.5rem;
+    font-size: 0.9rem;
+    margin-bottom: 0.4rem;
+    min-height: 2.4em;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
   }
   
   .product-grid-category {
-    font-size: 0.85rem;
+    font-size: 0.75rem;
     margin-bottom: 0.5rem;
   }
   
@@ -216,8 +228,9 @@
   }
   
   .product-grid-btn {
-    padding: 0.75rem;
-    font-size: 0.9rem;
+    padding: 0.6rem;
+    font-size: 0.85rem;
+    margin-top: auto;
   }
   
   .feedback-message {
@@ -229,19 +242,18 @@
 
 @media (max-width: 480px) {
   .product-grid {
-    grid-template-columns: 1fr;
-    gap: 0.75rem;
-    padding: 0 0.5rem;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.6rem;
+    padding: 0 0.75rem;
   }
   
   .product-grid-card {
-    max-width: 100%;
-    border-radius: 6px;
+    border-radius: 10px;
   }
   
   .product-grid-img-wrapper {
-    height: 160px;
-    border-radius: 6px 6px 0 0;
+    height: 140px;
+    border-radius: 10px 10px 0 0;
   }
   
   .product-grid-info {
@@ -249,23 +261,20 @@
   }
   
   .product-grid-title {
-    font-size: 0.9rem;
-    margin-bottom: 0.5rem;
+    font-size: 0.85rem;
   }
   
   .product-grid-category {
-    font-size: 0.8rem;
-    margin-bottom: 0.5rem;
+    font-size: 0.75rem;
   }
   
   .product-grid-price {
     font-size: 0.95rem;
-    margin-bottom: 0.5rem;
   }
   
   .product-grid-btn {
-    padding: 0.625rem;
-    font-size: 0.85rem;
+    padding: 0.5rem;
+    font-size: 0.8rem;
   }
 }
 
