@@ -39,7 +39,8 @@ const Wishlist = () => {
         </div>
       ) : (
         <>
-          <div className="wishlist-grid">
+          <div className="cart-grid">
+            <div className="wishlist-items">
             {wishlistItems.map((item) => (
               <div key={item.id} className="wishlist-item">
                 <img 
@@ -74,9 +75,9 @@ const Wishlist = () => {
                 </div>
               </div>
             ))}
-          </div>
+            </div>
 
-          <div className="wishlist-summary">
+          <div className="cart-summary wishlist-summary">
             <h3>Wishlist Summary</h3>
             <div className="summary-row">
               <span>Total Items:</span>
@@ -101,6 +102,7 @@ const Wishlist = () => {
                 View Cart
               </button>
             </div>
+          </div>
           </div>
         </>
       )}
