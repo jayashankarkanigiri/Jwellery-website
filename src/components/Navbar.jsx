@@ -80,15 +80,28 @@ const Navbar = () => {
           </form>
         </div>
 
-        <ul className={`nav-links ${isMenuOpen ? 'mobile-open' : ''}`}>
-          <li><Link to="/" className="nav-link" onClick={() => setIsMenuOpen(false)}>Home</Link></li>
-          <li><Link to="/shop" className="nav-link" onClick={() => setIsMenuOpen(false)}>Shop</Link></li>
-          <li><Link to="/about" className="nav-link" onClick={() => setIsMenuOpen(false)}>About</Link></li>
-          <li><Link to="/contact" className="nav-link" onClick={() => setIsMenuOpen(false)}>Contact</Link></li>
-        </ul>
+        <div className={`mobile-overlay ${isMenuOpen ? 'active' : ''}`} onClick={() => setIsMenuOpen(false)}></div>
+
+        <div className={`nav-links-container ${isMenuOpen ? 'mobile-open' : ''}`}>
+          <div className="drawer-header">
+            <div className="drawer-brand">
+              <img src={logo} alt="Luvy Logo" className="navbar-logo" />
+              <span>LUVY</span>
+            </div>
+            <button className="drawer-close-btn" onClick={() => setIsMenuOpen(false)}>
+              <X size={24} color="#fff" />
+            </button>
+          </div>
+          
+          <ul className="nav-links">
+            <li><Link to="/" className="nav-link" onClick={() => setIsMenuOpen(false)}>Home</Link></li>
+            <li><Link to="/shop" className="nav-link" onClick={() => setIsMenuOpen(false)}>Shop</Link></li>
+            <li><Link to="/about" className="nav-link" onClick={() => setIsMenuOpen(false)}>About</Link></li>
+            <li><Link to="/contact" className="nav-link" onClick={() => setIsMenuOpen(false)}>Contact</Link></li>
+          </ul>
+        </div>
 
         <div className="nav-actions">
-
           <div className="profile-menu-container" style={{ position: 'relative' }} ref={dropdownRef}>
             <button 
               className="profile-avatar-btn" 
@@ -157,8 +170,8 @@ const Navbar = () => {
             {cartItemCount > 0 && <span className="cart-count">{cartItemCount}</span>}
           </Link>
 
-          <button className="mobile-menu-btn" onClick={() => setIsMenuOpen(!isMenuOpen)}>
-            {isMenuOpen ? <X size={24} color="#fff" /> : <Menu size={24} color="#fff" />}
+          <button className="mobile-menu-btn" onClick={() => setIsMenuOpen(true)}>
+            <Menu size={24} color="#fff" />
           </button>
         </div>
       </div>
