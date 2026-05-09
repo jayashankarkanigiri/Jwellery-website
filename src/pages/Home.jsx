@@ -206,7 +206,7 @@ const Home = () => {
       <section className="py-section" style={{ backgroundColor: 'var(--primary-navy)', color: 'var(--bg-white)' }}>
         <div className="container">
           <h2 className="section-title" style={{ color: 'var(--bg-white)' }}>What Our Clients Say</h2>
-          <div className="grid grid-cols-3">
+          <div className="grid grid-cols-3 testimonials-grid">
             {[
               { name: "Sarah J.", text: "The diamond earrings I purchased are absolutely stunning. The quality is unmatched and packaging was beautiful." },
               { name: "Emily R.", text: "I am in love with my new navy leather handbag. It's spacious, elegant, and perfect for work and evenings out." },

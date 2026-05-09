@@ -100,6 +100,18 @@ const Cart = () => {
           </div>
         </div>
       )}
+
+      {cartItems.length > 0 && (
+        <div className="mobile-checkout-bar">
+          <div className="mobile-checkout-total">
+            <span>Total Amount</span>
+            <span className="total-amount">₹{getCartTotal().toFixed(2)}</span>
+          </div>
+          <button className="mobile-checkout-btn" onClick={() => navigate('/checkout')}>
+            Checkout <ArrowRight size={18} />
+          </button>
+        </div>
+      )}
     </div>
   );
 };
