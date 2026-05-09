@@ -1580,50 +1580,30 @@ button {
 
 @media (max-width: 480px) {
   .category-grid {
-    grid-template-columns: 1fr;
-    gap: 0.5rem;
-    padding: 0.5rem 0;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.75rem;
+    padding: 1rem 0;
   }
+  
   .category-box {
     max-width: 100%;
-    margin: 0 auto;
-    padding: 0.5rem;
-    background: var(--bg-white);
-    border: 1px solid var(--border-color);
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    margin: 0;
+    padding: 0.6rem;
+    border-radius: 12px;
   }
   
   .category-img-wrapper {
-    height: 120px;
-    border-radius: 3px;
-    overflow: hidden;
-  }
-  
-  .category-img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    transition: transform 0.3s ease;
-  }
-  
-  .category-box:hover .category-img {
-    transform: scale(1.05);
-  }
-  
-  .category-info {
-    padding: 0.5rem 0;
-    text-align: center;
+    height: 110px;
+    border-radius: 8px;
   }
   
   .category-title {
-    font-size: 0.75rem;
-    margin-bottom: 0.125rem;
-    color: var(--text-dark);
+    font-size: 0.8rem;
+    margin-bottom: 0.15rem;
   }
   
   .category-count {
     font-size: 0.65rem;
-    color: var(--text-muted);
   }
 }
 
