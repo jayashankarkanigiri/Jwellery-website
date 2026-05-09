@@ -14,47 +14,47 @@ const Cart = () => {
       <h1 className="section-title">Your Cart</h1>
       
       {cartItems.length === 0 ? (
-        <div style={{ textAlign: 'center', padding: '4rem 0' }}>
+        <div className="empty-cart">
           <ShoppingBagBigIcon />
-          <h2 style={{ marginBottom: '1rem' }}>Your cart is empty</h2>
-          <p style={{ color: 'var(--text-dark)', marginBottom: '2rem' }}>Looks like you haven't added anything to your cart yet.</p>
+          <h2>Your cart is empty</h2>
+          <p>Looks like you haven't added anything to your cart yet.</p>
           <button className="btn btn-primary" onClick={() => navigate('/shop')}>
             Continue Shopping
           </button>
         </div>
       ) : (
-        <div className="grid" style={{ gridTemplateColumns: '2fr 1fr', gap: '3rem' }}>
+        <div className="cart-grid">
           <div className="cart-items">
             {cartItems.map((item) => (
-              <div key={item.id} style={{ display: 'flex', gap: '1.5rem', borderBottom: '1px solid var(--border-color)', paddingBottom: '1.5rem', marginBottom: '1.5rem' }}>
-                <img src={item.image} alt={item.name} style={{ width: '120px', height: '120px', objectFit: 'cover', borderRadius: '8px' }} />
+              <div key={item.id} className="cart-item">
+                <img src={item.image} alt={item.name} className="cart-item-img" />
                 
-                <div style={{ flex: 1 }}>
-                  <h3 style={{ fontSize: '1.2rem', marginBottom: '0.5rem' }}>{item.name}</h3>
-                  <p style={{ color: 'var(--text-dark)', marginBottom: '1rem' }}>{item.category}</p>
+                <div className="cart-item-info">
+                  <h3>{item.name}</h3>
+                  <p className="cart-item-category">{item.category}</p>
                   <p className="product-price">₹{item.price.toFixed(2)}</p>
                 </div>
 
-                <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-end', justifyContent: 'space-between' }}>
-                  <div style={{ display: 'flex', gap: '0.5rem' }}>
+                <div className="cart-item-actions">
+                  <div className="cart-item-top-actions">
                     <button 
                       onClick={() => {
                         addToWishlist(item);
                         removeFromCart(item.id);
                       }} 
-                      style={{ color: 'var(--primary-navy)' }}
+                      className="wishlist-action-btn"
                       title="Move to Wishlist"
                     >
                       <Heart size={20} />
                     </button>
-                    <button onClick={() => removeFromCart(item.id)} style={{ color: 'var(--danger)' }}>
+                    <button onClick={() => removeFromCart(item.id)} className="remove-action-btn">
                       <Trash2 size={20} />
                     </button>
                   </div>
                   
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '1rem', backgroundColor: 'var(--bg-light)', padding: '0.5rem', borderRadius: '4px' }}>
+                  <div className="quantity-controls">
                     <button onClick={() => updateQuantity(item.id, item.quantity - 1)} disabled={item.quantity <= 1}><Minus size={16}/></button>
-                    <span style={{ fontWeight: 'bold' }}>{item.quantity}</span>
+                    <span className="quantity-value">{item.quantity}</span>
                     <button onClick={() => updateQuantity(item.id, item.quantity + 1)}><Plus size={16}/></button>
                   </div>
                 </div>
@@ -62,39 +62,37 @@ const Cart = () => {
             ))}
           </div>
 
-          <div className="cart-summary" style={{ backgroundColor: 'var(--bg-white)', padding: '2rem', borderRadius: '8px', border: '1px solid var(--border-color)', height: 'fit-content' }}>
-            <h3 style={{ fontSize: '1.5rem', marginBottom: '1.5rem', borderBottom: '1px solid var(--border-color)', paddingBottom: '1rem' }}>Order Summary</h3>
+          <div className="cart-summary">
+            <h3>Order Summary</h3>
             
-            <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '1rem' }}>
+            <div className="summary-row">
               <span>Subtotal</span>
               <span>₹{getCartTotal().toFixed(2)}</span>
             </div>
-            <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '1rem' }}>
+            <div className="summary-row">
               <span>Shipping</span>
               <span>Free</span>
             </div>
             
-            <div style={{ display: 'flex', justifyContent: 'space-between', marginTop: '2rem', borderTop: '1px solid var(--border-color)', paddingTop: '1rem', fontWeight: 'bold', fontSize: '1.2rem' }}>
+            <div className="summary-total">
               <span>Total</span>
               <span className="product-price">₹{getCartTotal().toFixed(2)}</span>
             </div>
 
-            <div style={{ margin: '1.5rem 0', padding: '1rem', backgroundColor: 'var(--bg-light)', borderRadius: '4px', borderLeft: '4px solid var(--accent-turquoise)' }}>
-              <p style={{ fontSize: '0.9rem', color: 'var(--primary-navy)', fontWeight: '500' }}>
+            <div className="delivery-info">
+              <p>
                 🚚 Delivered within 5 to 7 working days
               </p>
             </div>
 
             <button 
-              className="btn btn-primary" 
-              style={{ width: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.5rem', marginBottom: '1rem' }}
+              className="btn btn-primary checkout-btn" 
               onClick={() => navigate('/checkout')}
             >
               Proceed to Checkout <ArrowRight size={18} />
             </button>
             <button 
-              className="btn btn-outline" 
-              style={{ width: '100%' }}
+              className="btn btn-outline continue-btn" 
               onClick={() => navigate('/shop')}
             >
               Continue Shopping

@@ -27,10 +27,10 @@ const Wishlist = () => {
       <h1 className="section-title">My Wishlist</h1>
       
       {wishlistItems.length === 0 ? (
-        <div style={{ textAlign: 'center', padding: '4rem 0' }}>
-          <Heart size={64} color="var(--text-dark)" style={{ margin: '0 auto 2rem' }} />
-          <h2 style={{ marginBottom: '1rem' }}>Your wishlist is empty</h2>
-          <p style={{ color: 'var(--text-dark)', marginBottom: '2rem' }}>
+        <div className="empty-wishlist">
+          <Heart size={64} className="empty-icon" />
+          <h2>Your wishlist is empty</h2>
+          <p>
             Start adding items you love to your wishlist!
           </p>
           <button className="btn btn-primary" onClick={() => navigate('/shop')}>
@@ -39,7 +39,7 @@ const Wishlist = () => {
         </div>
       ) : (
         <>
-          <div className="wishlist-items">
+          <div className="wishlist-grid">
             {wishlistItems.map((item) => (
               <div key={item.id} className="wishlist-item">
                 <img 
@@ -50,7 +50,7 @@ const Wishlist = () => {
                 
                 <div className="wishlist-item-details">
                   <h3>{item.name}</h3>
-                  <p style={{ color: 'var(--text-dark)', marginBottom: '0.5rem' }}>
+                  <p className="wishlist-item-category">
                     {item.category}
                   </p>
                   <p className="wishlist-item-price">₹{item.price.toFixed(2)}</p>
@@ -58,16 +58,15 @@ const Wishlist = () => {
 
                 <div className="wishlist-item-actions">
                   <button 
-                    className="btn btn-primary"
+                    className="btn btn-primary wishlist-add-btn"
                     onClick={() => handleAddToCart(item)}
-                    style={{ marginRight: '0.5rem' }}
                   >
-                    <ShoppingBag size={16} style={{ marginRight: '0.5rem' }} />
-                    Add to Cart
+                    <ShoppingBag size={16} />
+                    <span>Add to Cart</span>
                   </button>
                   
                   <button 
-                    className="btn btn-outline"
+                    className="btn btn-outline wishlist-remove-btn"
                     onClick={() => handleRemoveFromWishlist(item.id)}
                   >
                     <Trash2 size={16} />
@@ -79,26 +78,24 @@ const Wishlist = () => {
 
           <div className="wishlist-summary">
             <h3>Wishlist Summary</h3>
-            <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '1rem' }}>
+            <div className="summary-row">
               <span>Total Items:</span>
               <span>{wishlistItems.length}</span>
             </div>
-            <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '1rem' }}>
+            <div className="summary-row">
               <span>Total Value:</span>
               <span className="wishlist-item-price">₹{getTotalWishlistValue().toFixed(2)}</span>
             </div>
             
-            <div style={{ marginTop: '2rem' }}>
+            <div className="summary-buttons">
               <button 
                 className="btn btn-primary" 
-                style={{ width: '100%', marginBottom: '1rem' }}
                 onClick={() => navigate('/shop')}
               >
-                Continue Shopping <ArrowRight size={18} style={{ marginLeft: '0.5rem' }} />
+                Continue Shopping <ArrowRight size={18} />
               </button>
               <button 
                 className="btn btn-outline" 
-                style={{ width: '100%' }}
                 onClick={() => navigate('/cart')}
               >
                 View Cart
