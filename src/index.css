@@ -1744,8 +1744,35 @@ button {
   }
 }
 
+.about-mission-grid {
+  gap: 4rem;
+  margin-bottom: 4rem;
+}
+
+@media (max-width: 768px) {
+  .about-mission-grid {
+    gap: 2rem;
+    margin-bottom: 2.5rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .about-mission-grid {
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+  }
+}
+
 /* Layout Utilities */
 .py-section { padding-top: 5rem; padding-bottom: 5rem; }
+
+@media (max-width: 768px) {
+  .py-section { padding-top: 3rem; padding-bottom: 3rem; }
+}
+
+@media (max-width: 480px) {
+  .py-section { padding-top: 2rem; padding-bottom: 2rem; }
+}
 .mb-1 { margin-bottom: 0.5rem; }
 .mb-2 { margin-bottom: 1rem; }
 .mb-3 { margin-bottom: 1.5rem; }
@@ -1954,6 +1981,11 @@ button {
 }
 
 @media (max-width: 768px) {
+  .modern-hero {
+    padding: 3rem 0;
+    min-height: auto;
+  }
+
   .modern-hero-container {
     grid-template-columns: 1fr;
     text-align: center;
@@ -1962,7 +1994,7 @@ button {
   }
 
   .modern-hero-content {
-    order: 3;
+    order: 2;
     margin: 0 auto;
     max-width: 600px;
     padding: 0 1rem;
@@ -1975,70 +2007,69 @@ button {
   }
   
   .modern-hero .hero-description {
-    font-size: 0.9rem;
+    font-size: 0.95rem;
     margin-bottom: 1.5rem;
     line-height: 1.4;
   }
   
   .modern-hero .hero-buttons {
-    flex-direction: column;
-    gap: 0.75rem;
-    order: 2;
-    margin-bottom: 1rem;
+    flex-direction: row;
+    justify-content: center;
+    gap: 1rem;
+    margin-bottom: 0.5rem;
   }
   
   .modern-hero .hero-btn {
-    padding: 0.625rem 1.25rem;
-    font-size: 0.85rem;
-    min-width: 110px;
+    padding: 0.75rem 1.5rem;
+    font-size: 0.9rem;
+    min-width: 130px;
   }
   
   .modern-hero-image {
     order: 1;
-    max-width: 70%;
+    max-width: 60%;
     margin: 0 auto;
     text-align: center;
-    display: block;
+  }
+
+  .modern-hero-image img {
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
   }
 }
 
 @media (max-width: 480px) {
   .modern-hero {
-    padding: 0.75rem 0;
+    padding: 2rem 0;
   }
   
   .modern-hero-container {
-    padding: 0 0.5rem;
+    padding: 0 1rem;
+    gap: 1rem;
   }
   
   .modern-hero .hero-title {
-    font-size: 1.5rem;
-    line-height: 1.1;
-    margin-bottom: 0.5rem;
+    font-size: 1.6rem;
+    line-height: 1.2;
   }
   
   .modern-hero .hero-description {
-    font-size: 0.85rem;
-    margin-bottom: 1rem;
-    line-height: 1.3;
+    font-size: 0.9rem;
+    margin-bottom: 1.25rem;
   }
   
   .modern-hero .hero-buttons {
-    gap: 0.5rem;
-    margin-bottom: 0.75rem;
+    gap: 0.75rem;
   }
   
   .modern-hero .hero-btn {
-    padding: 0.5rem 1rem;
-    font-size: 0.8rem;
-    min-width: 90px;
+    padding: 0.6rem 1.2rem;
+    font-size: 0.85rem;
+    min-width: 120px;
   }
   
   .modern-hero-image {
-    max-width: 70%;
-    margin: 0 auto 0.75rem 0;
-    text-align: center;
-    display: block;
+    max-width: 75%;
+    margin: 0 auto 0.5rem auto;
   }
 }
 

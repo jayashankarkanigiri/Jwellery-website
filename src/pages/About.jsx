@@ -44,7 +44,7 @@ const About = () => {
         </div>
 
         {/* Mission & Values */}
-        <div className="grid grid-cols-2" style={{ gap: '4rem', marginBottom: '4rem' }}>
+        <div className="grid grid-cols-2 about-mission-grid">
           <div className="about-mission" style={{ backgroundColor: 'var(--primary-navy)', color: 'var(--bg-white)', padding: '3rem', borderRadius: '8px' }}>
             <h2 style={{ color: 'var(--accent-turquoise)', marginBottom: '2rem', fontSize: '1.8rem' }}>Our Mission</h2>
             <p style={{ color: 'var(--text-light)', lineHeight: '1.6' }}>
