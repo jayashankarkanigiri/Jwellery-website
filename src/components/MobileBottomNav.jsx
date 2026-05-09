@@ -16,14 +16,6 @@ const MobileBottomNav = () => {
 
   return (
     <div className="mobile-bottom-nav">
-      <Link to="/" className={`bottom-nav-item ${isActive('/') ? 'active' : ''}`}>
-        <Home size={24} />
-        <span>Home</span>
-      </Link>
-      <Link to="/shop" className={`bottom-nav-item ${isActive('/shop') ? 'active' : ''}`}>
-        <ShoppingBag size={24} />
-        <span>Shop</span>
-      </Link>
       <Link to="/wishlist" className={`bottom-nav-item ${isActive('/wishlist') ? 'active' : ''}`}>
         <div className="icon-badge-wrapper">
           <Heart size={24} />
