@@ -45,37 +45,37 @@ const About = () => {
 
         {/* Mission & Values */}
         <div className="grid grid-cols-2 about-mission-grid">
-          <div className="about-mission" style={{ backgroundColor: 'var(--primary-navy)', color: 'var(--bg-white)', padding: '3rem', borderRadius: '8px' }}>
-            <h2 style={{ color: 'var(--accent-turquoise)', marginBottom: '2rem', fontSize: '1.8rem' }}>Our Mission</h2>
-            <p style={{ color: 'var(--text-light)', lineHeight: '1.6' }}>
+          <div className="about-mission about-mission-card">
+            <h2>Our Mission</h2>
+            <p>
               To empower women through beautifully crafted accessories that blend contemporary design with timeless elegance. We strive to create pieces that not only enhance personal style but also become cherished companions in life's most precious moments.
             </p>
           </div>
 
-          <div className="about-values" style={{ backgroundColor: 'var(--bg-white)', padding: '3rem', borderRadius: '8px', border: '1px solid var(--border-color)' }}>
-            <h2 style={{ marginBottom: '2rem', fontSize: '1.8rem', color: 'var(--primary-navy)' }}>Our Values</h2>
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
-              <div style={{ display: 'flex', alignItems: 'flex-start', gap: '1rem' }}>
-                <Heart size={24} color="var(--accent-turquoise)" />
-                <div>
-                  <h3 style={{ marginBottom: '0.5rem', color: 'var(--primary-navy)' }}>Passion for Craftsmanship</h3>
-                  <p style={{ color: 'var(--text-dark)', fontSize: '0.9rem' }}>Every piece is meticulously crafted with attention to detail and love for the art.</p>
+          <div className="about-values about-values-card">
+            <h2>Our Values</h2>
+            <div className="values-list">
+              <div className="value-item">
+                <Heart size={24} className="value-icon" />
+                <div className="value-content">
+                  <h3>Passion for Craftsmanship</h3>
+                  <p>Every piece is meticulously crafted with attention to detail and love for the art.</p>
                 </div>
               </div>
               
-              <div style={{ display: 'flex', alignItems: 'flex-start', gap: '1rem' }}>
-                <Award size={24} color="var(--accent-turquoise)" />
-                <div>
-                  <h3 style={{ marginBottom: '0.5rem', color: 'var(--primary-navy)' }}>Quality Excellence</h3>
-                  <p style={{ color: 'var(--text-dark)', fontSize: '0.9rem' }}>We use only the finest materials and maintain the highest quality standards.</p>
+              <div className="value-item">
+                <Award size={24} className="value-icon" />
+                <div className="value-content">
+                  <h3>Quality Excellence</h3>
+                  <p>We use only the finest materials and maintain the highest quality standards.</p>
                 </div>
               </div>
 
-              <div style={{ display: 'flex', alignItems: 'flex-start', gap: '1rem' }}>
-                <Users size={24} color="var(--accent-turquoise)" />
-                <div>
-                  <h3 style={{ marginBottom: '0.5rem', color: 'var(--primary-navy)' }}>Customer-Centric</h3>
-                  <p style={{ color: 'var(--text-dark)', fontSize: '0.9rem' }}>Our customers are at the heart of everything we do and create.</p>
+              <div className="value-item">
+                <Users size={24} className="value-icon" />
+                <div className="value-content">
+                  <h3>Customer-Centric</h3>
+                  <p>Our customers are at the heart of everything we do and create.</p>
                 </div>
               </div>
             </div>
@@ -83,46 +83,46 @@ const About = () => {
         </div>
 
         {/* What We Offer */}
-        <div className="section-title" style={{ textAlign: 'center', marginBottom: '3rem' }}>
+        <div className="section-title text-center">
           <h2>What We Offer</h2>
         </div>
 
-        <div className="grid grid-cols-3" style={{ gap: '2rem', marginBottom: '4rem' }}>
-          <div className="offer-card" style={{ backgroundColor: 'var(--bg-white)', padding: '2rem', borderRadius: '8px', border: '1px solid var(--border-color)', textAlign: 'center' }}>
-            <div style={{ display: 'flex', justifyContent: 'center', marginBottom: '1.5rem' }}>
-              <Gem size={48} color="var(--accent-turquoise)" />
+        <div className="grid grid-cols-3 offer-grid">
+          <div className="offer-card">
+            <div className="offer-icon-wrapper">
+              <Gem size={48} className="offer-icon" />
             </div>
-            <h3 style={{ color: 'var(--primary-navy)', marginBottom: '1rem' }}>Exquisite Jewellery</h3>
-            <p style={{ color: 'var(--text-dark)', fontSize: '0.9rem' }}>
+            <h3>Exquisite Jewellery</h3>
+            <p>
               Handcrafted jewellery pieces featuring ethically sourced gemstones and precious metals, designed to last a lifetime.
             </p>
           </div>
 
-          <div className="offer-card" style={{ backgroundColor: 'var(--bg-white)', padding: '2rem', borderRadius: '8px', border: '1px solid var(--border-color)', textAlign: 'center' }}>
-            <div style={{ display: 'flex', justifyContent: 'center', marginBottom: '1.5rem' }}>
-              <ShoppingBag size={48} color="var(--accent-turquoise)" />
+          <div className="offer-card">
+            <div className="offer-icon-wrapper">
+              <ShoppingBag size={48} className="offer-icon" />
             </div>
-            <h3 style={{ color: 'var(--primary-navy)', marginBottom: '1rem' }}>Premium Handbags</h3>
-            <p style={{ color: 'var(--text-dark)', fontSize: '0.9rem' }}>
+            <h3>Premium Handbags</h3>
+            <p>
               Luxurious handbags crafted from the finest imported leathers, combining functionality with elegant design.
             </p>
           </div>
 
-          <div className="offer-card" style={{ backgroundColor: 'var(--bg-white)', padding: '2rem', borderRadius: '8px', border: '1px solid var(--border-color)', textAlign: 'center' }}>
-            <div style={{ display: 'flex', justifyContent: 'center', marginBottom: '1.5rem' }}>
-              <Clock size={48} color="var(--accent-turquoise)" />
+          <div className="offer-card">
+            <div className="offer-icon-wrapper">
+              <Clock size={48} className="offer-icon" />
             </div>
-            <h3 style={{ color: 'var(--primary-navy)', marginBottom: '1rem' }}>Timeless Design</h3>
-            <p style={{ color: 'var(--text-dark)', fontSize: '0.9rem' }}>
+            <h3>Timeless Design</h3>
+            <p>
               Classic designs that transcend trends, ensuring your accessories remain stylish for years to come.
             </p>
           </div>
         </div>
 
         {/* Our Commitment */}
-        <div style={{ background: 'linear-gradient(135deg, var(--primary-navy), var(--secondary-navy))', color: 'var(--bg-white)', padding: '3rem', borderRadius: '12px', textAlign: 'center', marginBottom: '4rem', border: '2px solid var(--accent-turquoise)', boxShadow: '0 8px 25px rgba(43, 182, 168, 0.2)' }}>
-          <h2 style={{ color: 'var(--accent-turquoise)', marginBottom: '2rem', fontSize: '2rem', fontWeight: 'bold' }}>Our Commitment</h2>
-          <p style={{ color: 'var(--text-light)', maxWidth: '700px', margin: '0 auto', lineHeight: '1.6', fontSize: '1.05rem' }}>
+        <div className="commitment-section">
+          <h2>Our Commitment</h2>
+          <p>
             At LUVY, we are committed to sustainability, ethical sourcing, and creating beautiful pieces that you can feel good about wearing. 
             We work closely with artisans and suppliers who share our values, ensuring that every product tells a story of craftsmanship, 
             responsibility, and love for beauty.
@@ -130,12 +130,12 @@ const About = () => {
         </div>
 
         {/* Call to Action */}
-        <div style={{ textAlign: 'center', background: 'linear-gradient(135deg, rgba(43, 182, 168, 0.1), rgba(43, 182, 168, 0.05))', padding: '3rem', borderRadius: '12px', border: '2px solid var(--accent-turquoise)' }}>
-          <h2 style={{ color: 'var(--primary-navy)', marginBottom: '1.5rem', fontSize: '2rem', fontWeight: 'bold' }}>Join Our Journey</h2>
-          <p style={{ color: 'var(--text-dark)', marginBottom: '2rem', maxWidth: '600px', margin: '0 auto 2rem' }}>
+        <div className="join-journey-section">
+          <h2>Join Our Journey</h2>
+          <p>
             Discover our collection and find the perfect pieces that speak to your unique style and personality.
           </p>
-          <button className="btn btn-primary" style={{ padding: '1rem 2.5rem', fontSize: '1.1rem', background: 'var(--accent-turquoise)', color: 'var(--primary-navy)', border: 'none', borderRadius: '50px' }}>Explore Collection</button>
+          <button className="btn btn-primary join-btn" onClick={() => window.location.href = '/shop'}>Explore Collection</button>
         </div>
       </div>
     </>
