@@ -1152,17 +1152,25 @@ button {
 
 /* Footer Mobile Responsiveness */
 @media (max-width: 768px) {
+  .footer {
+    padding: 3rem 0 1.5rem;
+    margin-top: 2rem;
+  }
+
   .footer-grid {
     grid-template-columns: repeat(2, 1fr);
-    gap: 2rem;
+    gap: 2.5rem 1.5rem;
     text-align: center;
   }
   
-  .footer-section h3 {
-    font-size: 1.1rem;
+  .footer-col:first-child {
+    grid-column: span 2;
+    max-width: 500px;
+    margin: 0 auto 1rem;
   }
   
-  .footer-links {
+  .footer-links li,
+  .footer-contact li {
     justify-content: center;
   }
   
@@ -1172,44 +1180,66 @@ button {
 }
 
 @media (max-width: 480px) {
+  .footer {
+    padding: 2.5rem 0 1rem;
+  }
+
   .footer-grid {
     grid-template-columns: 1fr;
-    gap: 1.5rem;
-    text-align: center;
+    gap: 2rem;
   }
   
-  .footer-section {
-    padding: 1rem 0;
+  .footer-col:first-child {
+    grid-column: span 1;
+    margin-bottom: 0.5rem;
+  }
+
+  .footer-brand {
+    font-size: 1.8rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .footer-desc {
+    font-size: 0.9rem;
+    line-height: 1.6;
+    margin-bottom: 1.25rem;
   }
   
-  .footer-section h3 {
-    font-size: 1rem;
+  .footer-title {
+    font-size: 1.1rem;
     margin-bottom: 1rem;
+    position: relative;
+    display: inline-block;
   }
-  
-  .footer-links {
-    justify-content: center;
-    gap: 0.5rem;
+
+  .footer-title::after {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 30px;
+    height: 2px;
+    background: var(--accent-turquoise);
+    opacity: 0.5;
   }
   
   .footer-links li {
-    margin: 0.25rem 0;
+    margin-bottom: 0.6rem;
+  }
+
+  .footer-links a {
+    font-size: 0.9rem;
   }
   
-  .social-icons {
-    justify-content: center;
-    gap: 1rem;
-  }
-  
-  .social-icon {
-    width: 40px;
-    height: 40px;
-  }
-  
-  .footer-bottom {
-    padding: 1rem 0;
+  .footer-contact li {
     font-size: 0.85rem;
-    text-align: center;
+    gap: 0.6rem;
+  }
+
+  .footer-bottom {
+    padding-top: 1.5rem;
+    font-size: 0.75rem;
   }
 }
 
